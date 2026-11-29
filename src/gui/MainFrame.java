@@ -49,7 +49,7 @@ public class MainFrame extends JFrame {
         addPanel = new AddEmployeePanel(employeeManager, departmentManager);
         viewPanel = new ViewEmployeesPanel(employeeManager, departmentManager);
         searchPanel = new SearchUpdatePanel(employeeManager, departmentManager);
-        departmentPanel = new DepartmentPanel(departmentManager);
+        departmentPanel = new DepartmentPanel(departmentManager, employeeManager);
 
         contentPanel.add(new DashboardPanel(this), "dashboard");
         contentPanel.add(addPanel, "add");

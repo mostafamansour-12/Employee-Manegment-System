@@ -81,6 +81,17 @@ public class LoginFrame extends JFrame {
         EmployeeManager employeeManager = new EmployeeManager(fileHandler);
         DepartmentManager departmentManager = new DepartmentManager(fileHandler);
 
+        String loadMessage = "";
+        if (employeeManager.getLoadError() != null) {
+            loadMessage += employeeManager.getLoadError() + "\n";
+        }
+        if (departmentManager.getLoadError() != null) {
+            loadMessage += departmentManager.getLoadError() + "\n";
+        }
+        if (!loadMessage.isEmpty()) {
+            JOptionPane.showMessageDialog(this, loadMessage, "File error", JOptionPane.WARNING_MESSAGE);
+        }
+
         MainFrame mainFrame = new MainFrame(employeeManager, departmentManager);
         mainFrame.setVisible(true);
         dispose();

@@ -1,5 +1,6 @@
 package service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import model.Employee;
 import io.FileHandler;
@@ -7,6 +8,7 @@ import io.FileHandler;
 public class EmployeeManager {
     private ArrayList<Employee> employee = new ArrayList<>();
     private FileHandler fileHandler;
+    private String loadError = null;
 
     public EmployeeManager(FileHandler fh) {
         fileHandler = fh;
@@ -21,7 +23,7 @@ public class EmployeeManager {
         save();
     }
 
-    public boolean deleteEmployee(int id){
+    public boolean deleteEmployee(int id) throws ValidationException {
         for (int i = 0; i < employee.size(); i++){
             if (employee.get(i).getId() == id){
                 employee.remove(i);
@@ -32,7 +34,7 @@ public class EmployeeManager {
         return false;
     }
 
-    public void updateEmployee(int oldId, Employee e) throws ValidationException{
+    public void updateEmployee(int oldId, Employee e) throws ValidationException {
         int index = -1;
         for (int i = 0; i < employee.size(); i++) {
             if (employee.get(i).getId() == oldId) {
@@ -66,16 +68,27 @@ public class EmployeeManager {
             }
         }
         return filteredEmployees;
-    } 
+    }
 
+    // the department name is compared without caring about upper/lower case
     public ArrayList<Employee> filterByDepartment(String departmentName){
         ArrayList<Employee> filteredEmployees = new ArrayList<>();
         for (Employee e : employee){
-            if (e.getDepartment().getDepartmentName().equals(departmentName)){
+            if (e.getDepartment().getDepartmentName().equalsIgnoreCase(departmentName)){
                 filteredEmployees.add(e);
             }
         }
         return filteredEmployees;
+    }
+
+    // true if at least one employee works in this department
+    public boolean isDepartmentUsed(int departmentId){
+        for (Employee e : employee){
+            if (e.getDepartment().getDepartmentId() == departmentId){
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean isIdUnique(int id){
@@ -87,12 +100,25 @@ public class EmployeeManager {
         return true;
     }
 
-    private void save(){
-        fileHandler.saveEmployees(employee);
+    private void save() throws ValidationException {
+        try {
+            fileHandler.saveEmployees(employee);
+        } catch (IOException e) {
+            throw new ValidationException("Could not save the employee data: " + e.getMessage());
+        }
     }
 
     private void load(){
-        employee = fileHandler.loadEmployees();
+        try {
+            employee = fileHandler.loadEmployees();
+        } catch (IOException e) {
+            employee = new ArrayList<>();
+            loadError = "Could not load the employee data, starting with an empty list: " + e.getMessage();
+        }
+    }
+    
+    public String getLoadError() {
+        return loadError;
     }
 
     public ArrayList<Employee> getEmployee() {

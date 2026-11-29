@@ -15,7 +15,7 @@ import service.Validator;
 public class SearchUpdatePanel extends JPanel {
 
     private JTextField txtSearch = new JTextField(20);
-    private JComboBox<String> cmbSearchBy = new JComboBox<>(new String[]{"Name", "ID"});
+    private JComboBox<String> cmbSearchBy = new JComboBox<>(new String[]{"Name", "ID", "Department"});
     private JTable resultTable;
     private EmployeeTableModel tableModel = new EmployeeTableModel();
     private JButton btnSearch = new JButton("Search");
@@ -122,6 +122,8 @@ public class SearchUpdatePanel extends JPanel {
                 if (found != null) {
                     results.add(found);
                 }
+            } else if (cmbSearchBy.getSelectedItem().equals("Department")) {
+                results = employeeManager.filterByDepartment(txtSearch.getText().trim());
             } else {
                 results = employeeManager.searchByName(txtSearch.getText().trim());
             }
@@ -201,10 +203,8 @@ public class SearchUpdatePanel extends JPanel {
             employeeManager.updateEmployee(selectedEmployee.getId(), updated);
             JOptionPane.showMessageDialog(this, "Employee updated successfully");
 
-            // show only the updated employee in the table
-            ArrayList<Employee> list = new ArrayList<>();
-            list.add(updated);
-            tableModel.setEmployees(list);
+            // show all the employees again so the table has the new data
+            tableModel.setEmployees(employeeManager.getEmployee());
             clearForm();
         } catch (ValidationException | IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -234,14 +234,14 @@ public class SearchUpdatePanel extends JPanel {
         cmbDepartment.setSelectedIndex(-1);
     }
 
-    // reloads the departments and empties the page
+    // reloads the departments and shows all the employees in the table
     public void refresh() {
         cmbDepartment.removeAllItems();
         for (Department d : departmentManager.getDepartments()) {
             cmbDepartment.addItem(d);
         }
         clearForm();
-        tableModel.setEmployees(new ArrayList<Employee>());
+        tableModel.setEmployees(employeeManager.getEmployee());
         txtSearch.setText("");
     }
 }

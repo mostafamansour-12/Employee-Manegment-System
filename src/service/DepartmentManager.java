@@ -1,5 +1,6 @@
 package service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import model.Department;
 import io.FileHandler;
@@ -7,6 +8,7 @@ import io.FileHandler;
 public class DepartmentManager {
     private ArrayList<Department> departments = new ArrayList<>();
     private FileHandler fileHandler;
+    private String loadError = null;
 
     public DepartmentManager(FileHandler fh) {
         fileHandler = fh;
@@ -53,12 +55,25 @@ public class DepartmentManager {
         return true;
     }
 
-    private void save(){
-        fileHandler.saveDepartments(departments);
+    private void save() throws ValidationException {
+        try {
+            fileHandler.saveDepartments(departments);
+        } catch (IOException e) {
+            throw new ValidationException("Could not save the department data: " + e.getMessage());
+        }
     }
 
     private void load(){
-        departments = fileHandler.loadDepartments();
+        try {
+            departments = fileHandler.loadDepartments();
+        } catch (IOException e) {
+            departments = new ArrayList<>();
+            loadError = "Could not load the department data, starting with an empty list: " + e.getMessage();
+        }
+    }
+
+    public String getLoadError() {
+        return loadError;
     }
 
     public ArrayList<Department> getDepartments() {

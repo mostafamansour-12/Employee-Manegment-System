@@ -5,6 +5,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.Department;
 import service.DepartmentManager;
+import service.EmployeeManager;
 import service.ValidationException;
 import service.Validator;
 
@@ -17,9 +18,11 @@ public class DepartmentPanel extends JPanel {
     private JButton btnAdd = new JButton("Add Department");
     private JButton btnDelete = new JButton("Delete Selected");
     private DepartmentManager departmentManager;
+    private EmployeeManager employeeManager;
 
-    public DepartmentPanel(DepartmentManager dm) {
+    public DepartmentPanel(DepartmentManager dm, EmployeeManager em) {
         departmentManager = dm;
+        employeeManager = em;
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
@@ -85,6 +88,14 @@ public class DepartmentPanel extends JPanel {
 
         int id = (int) tableModel.getValueAt(row, 0);
         String name = (String) tableModel.getValueAt(row, 1);
+
+        // a department that still has employees can not be deleted
+        if (employeeManager.isDepartmentUsed(id)) {
+            JOptionPane.showMessageDialog(this,
+                    "The department \"" + name + "\" still has employees.\nMove or delete them first.",
+                    "Cannot delete", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
 
         int choice = JOptionPane.showConfirmDialog(this,
                 "Delete the department \"" + name + "\"?", "Confirm", JOptionPane.YES_NO_OPTION);

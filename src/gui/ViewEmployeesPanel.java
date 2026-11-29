@@ -7,6 +7,7 @@ import model.Department;
 import model.Employee;
 import service.DepartmentManager;
 import service.EmployeeManager;
+import service.ValidationException;
 
 public class ViewEmployeesPanel extends JPanel {
 
@@ -103,7 +104,11 @@ public class ViewEmployeesPanel extends JPanel {
                 "Confirm", JOptionPane.YES_NO_OPTION);
 
         if (choice == JOptionPane.YES_OPTION) {
-            employeeManager.deleteEmployee(e.getId());
+            try {
+                employeeManager.deleteEmployee(e.getId());
+            } catch (ValidationException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
             onFilter();
         }
     }

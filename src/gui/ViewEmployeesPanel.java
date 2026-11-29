@@ -68,8 +68,8 @@ public class ViewEmployeesPanel extends JPanel {
         loadingFilter = true;
         cmbFilter.removeAllItems();
         cmbFilter.addItem("All");
-        for (Department d : departmentManager.getAllDepartments()) {
-            cmbFilter.addItem(d.getName());
+        for (Department d : departmentManager.getDepartments()) {
+            cmbFilter.addItem(d.getDepartmentName());
         }
         if (oldSelection != null) {
             cmbFilter.setSelectedItem(oldSelection);
@@ -83,7 +83,7 @@ public class ViewEmployeesPanel extends JPanel {
         String selected = (String) cmbFilter.getSelectedItem();
         ArrayList<Employee> list;
         if (selected == null || selected.equals("All")) {
-            list = employeeManager.getAllEmployees();
+            list = employeeManager.getEmployee();
         } else {
             list = employeeManager.filterByDepartment(selected);
         }
@@ -99,7 +99,7 @@ public class ViewEmployeesPanel extends JPanel {
 
         Employee e = tableModel.getEmployeeAt(row);
         int choice = JOptionPane.showConfirmDialog(this,
-                "Delete " + e.getFullName() + " (ID " + e.getId() + ")?",
+                "Delete " + e.getName() + " (ID " + e.getId() + ")?",
                 "Confirm", JOptionPane.YES_NO_OPTION);
 
         if (choice == JOptionPane.YES_OPTION) {

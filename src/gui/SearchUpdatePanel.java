@@ -118,7 +118,7 @@ public class SearchUpdatePanel extends JPanel {
 
             if (cmbSearchBy.getSelectedItem().equals("ID")) {
                 int id = Validator.parseId(txtSearch.getText());
-                Employee found = employeeManager.findById(id);
+                Employee found = employeeManager.getEmployeeById(id);
                 if (found != null) {
                     results.add(found);
                 }
@@ -148,7 +148,7 @@ public class SearchUpdatePanel extends JPanel {
         Employee e = selectedEmployee;
 
         txtId.setText(String.valueOf(e.getId()));
-        txtName.setText(e.getFullName());
+        txtName.setText(e.getName());
         txtAge.setText(String.valueOf(e.getAge()));
         txtPosition.setText(e.getPosition());
         lblType.setText(e.getEmployeeType());
@@ -164,8 +164,8 @@ public class SearchUpdatePanel extends JPanel {
             PartTimeEmployee p = (PartTimeEmployee) e;
             lblSalary1.setText("Hourly Rate:");
             lblSalary2.setText("Hours Worked:");
-            txtSalary1.setText(String.valueOf(p.getHourlyRate()));
-            txtSalary2.setText(String.valueOf(p.getHoursWorked()));
+            txtSalary1.setText(String.valueOf(p.getHourlyPayementRate()));
+            txtSalary2.setText(String.valueOf(p.getWorkedHoursMonthly()));
         }
     }
 
@@ -191,11 +191,11 @@ public class SearchUpdatePanel extends JPanel {
             if (selectedEmployee instanceof FullTimeEmployee) {
                 double basic = Validator.parseNonNegative(txtSalary1.getText(), "Basic salary");
                 double bonus = Validator.parseNonNegative(txtSalary2.getText(), "Bonus");
-                updated = new FullTimeEmployee(id, name, age, dept, position, basic, bonus);
+                updated = new FullTimeEmployee(id, name, dept, age, position, basic, bonus);
             } else {
                 double rate = Validator.parseNonNegative(txtSalary1.getText(), "Hourly rate");
                 double hours = Validator.parseNonNegative(txtSalary2.getText(), "Hours worked");
-                updated = new PartTimeEmployee(id, name, age, dept, position, rate, hours);
+                updated = new PartTimeEmployee(id, name, dept, age, position, rate, hours);
             }
 
             employeeManager.updateEmployee(selectedEmployee.getId(), updated);
@@ -237,7 +237,7 @@ public class SearchUpdatePanel extends JPanel {
     // reloads the departments and empties the page
     public void refresh() {
         cmbDepartment.removeAllItems();
-        for (Department d : departmentManager.getAllDepartments()) {
+        for (Department d : departmentManager.getDepartments()) {
             cmbDepartment.addItem(d);
         }
         clearForm();

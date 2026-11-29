@@ -124,11 +124,11 @@ public class AddEmployeePanel extends JPanel {
             if (cmbType.getSelectedItem().equals("Full Time")) {
                 double basic = Validator.parseNonNegative(txtBasic.getText(), "Basic salary");
                 double bonus = Validator.parseNonNegative(txtBonus.getText(), "Bonus");
-                employee = new FullTimeEmployee(id, name, age, dept, position, basic, bonus);
+                employee = new FullTimeEmployee(id, name, dept, age, position, basic, bonus);
             } else {
                 double rate = Validator.parseNonNegative(txtRate.getText(), "Hourly rate");
                 double hours = Validator.parseNonNegative(txtHours.getText(), "Hours worked");
-                employee = new PartTimeEmployee(id, name, age, dept, position, rate, hours);
+                employee = new PartTimeEmployee(id, name, dept, age, position, rate, hours);
             }
 
             employeeManager.addEmployee(employee);
@@ -157,7 +157,7 @@ public class AddEmployeePanel extends JPanel {
     // reloads the departments in the combo box
     public void refresh() {
         cmbDepartment.removeAllItems();
-        for (Department d : departmentManager.getAllDepartments()) {
+        for (Department d : departmentManager.getDepartments()) {
             cmbDepartment.addItem(d);
         }
     }

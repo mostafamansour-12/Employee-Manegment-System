@@ -6,9 +6,10 @@ import io.FileHandler;
 
 public class DepartmentManager {
     private ArrayList<Department> departments = new ArrayList<>();
-    private FileHandler fileHandler = new FileHandler();
+    private FileHandler fileHandler;
 
-    public DepartmentManager() {
+    public DepartmentManager(FileHandler fh) {
+        fileHandler = fh;
         load();
     }
 

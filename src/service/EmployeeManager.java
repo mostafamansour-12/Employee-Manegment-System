@@ -6,9 +6,10 @@ import io.FileHandler;
 
 public class EmployeeManager {
     private ArrayList<Employee> employee = new ArrayList<>();
-    private FileHandler fileHandler = new FileHandler();
+    private FileHandler fileHandler;
 
-    public EmployeeManager() {
+    public EmployeeManager(FileHandler fh) {
+        fileHandler = fh;
         load();
     }
 

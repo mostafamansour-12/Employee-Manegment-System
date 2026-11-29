@@ -29,9 +29,9 @@ public class EmployeeTableModel extends AbstractTableModel {
         Employee e = employees.get(r);
         switch (c) {
             case 0: return e.getId();
-            case 1: return e.getFullName();
+            case 1: return e.getName();
             case 2: return e.getAge();
-            case 3: return e.getDepartment().getName();
+            case 3: return e.getDepartment().getDepartmentName();
             case 4: return e.getPosition();
             case 5: return e.getEmployeeType();
             case 6: return String.format("%.2f", e.calculateSalary());

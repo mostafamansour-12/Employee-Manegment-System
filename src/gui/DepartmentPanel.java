@@ -92,7 +92,7 @@ public class DepartmentPanel extends JPanel {
             try {
                 departmentManager.deleteDepartment(id);
                 refresh();
-            } catch (ValidationException ex) {
+            } catch (IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -100,8 +100,8 @@ public class DepartmentPanel extends JPanel {
 
     public void refresh() {
         tableModel.setRowCount(0);
-        for (Department d : departmentManager.getAllDepartments()) {
-            tableModel.addRow(new Object[]{d.getDepartmentId(), d.getName()});
+        for (Department d : departmentManager.getDepartments()) {
+            tableModel.addRow(new Object[]{d.getDepartmentId(), d.getDepartmentName()});
         }
     }
 }

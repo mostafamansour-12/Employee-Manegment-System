@@ -13,31 +13,39 @@ public class EmployeeManager {
         load();
     }
 
-    public void addEmployee(Employee e){
+    public void addEmployee(Employee e) throws ValidationException {
         if (!isIdUnique(e.getId())){
-            return;
+            throw new ValidationException("Employee ID " + e.getId() + " already exists");
         }
         employee.add(e);
         save();
     }
 
-    public void deleteEmployee(int id){
+    public boolean deleteEmployee(int id){
         for (int i = 0; i < employee.size(); i++){
             if (employee.get(i).getId() == id){
                 employee.remove(i);
-                break;
+                save();
+                return true;
             }
         }
-        save();
+        return false;
     }
 
-    public void updateEmployee(int oldId, Employee e){
-        for (int i = 0; i < employee.size(); i++){
-            if (employee.get(i).getId() == oldId){
-                employee.set(i, e);
-                break;
+    public void updateEmployee(int oldId, Employee e) throws ValidationException{
+        int index = -1;
+        for (int i = 0; i < employee.size(); i++) {
+            if (employee.get(i).getId() == oldId) {
+                index = i;
             }
         }
+        if (index == -1) {
+            throw new ValidationException("Employee with ID " + oldId + " was not found");
+        }
+        if (e.getId() != oldId && !isIdUnique(e.getId())) {
+            throw new ValidationException("Employee ID " + e.getId() + " already exists");
+        }
+        employee.set(index, e);
         save();
     }
 

@@ -40,7 +40,7 @@ public class DepartmentPanel extends JPanel {
         add(top, BorderLayout.NORTH);
 
         // table that is not editable by typing in the cells
-        tableModel = new DefaultTableModel(new String[]{"ID", "Name"}, 0) {
+        tableModel = new DefaultTableModel(new String[] { "ID", "Name" }, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -92,7 +92,7 @@ public class DepartmentPanel extends JPanel {
             try {
                 departmentManager.deleteDepartment(id);
                 refresh();
-            } catch (IllegalArgumentException ex) {
+            } catch (ValidationException | IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -101,7 +101,7 @@ public class DepartmentPanel extends JPanel {
     public void refresh() {
         tableModel.setRowCount(0);
         for (Department d : departmentManager.getDepartments()) {
-            tableModel.addRow(new Object[]{d.getDepartmentId(), d.getDepartmentName()});
+            tableModel.addRow(new Object[] { d.getDepartmentId(), d.getDepartmentName() });
         }
     }
 }

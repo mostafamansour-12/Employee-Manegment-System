@@ -13,25 +13,26 @@ public class DepartmentManager {
         load();
     }
 
-    public void addDepartment(Department d){
-        if (!isIdUnique(d.getDepartmentId())){
-            return;
+    public void addDepartment(Department d) throws ValidationException {
+        if (!isIdUnique(d.getDepartmentId())) {
+            throw new ValidationException("Department ID " + d.getDepartmentId() + " already exists");
         }
-        if (!isNameUnique(d.getDepartmentName())){
-            return;
+        if (!isNameUnique(d.getDepartmentName())) {
+            throw new ValidationException("Department name \"" + d.getDepartmentName() + "\" already exists");
         }
         departments.add(d);
         save();
     }
 
-    public void deleteDepartment(int id){
+    public void deleteDepartment(int id) throws ValidationException {
         for (int i = 0; i < departments.size(); i++){
             if (departments.get(i).getDepartmentId() == id){
                 departments.remove(i);
-                break;
+                save();
+                return;
             }
         }
-        save();
+        throw new ValidationException("Department ID " + id + " not found");
     }
 
     public boolean isIdUnique(int id){
@@ -45,7 +46,7 @@ public class DepartmentManager {
 
     public boolean isNameUnique(String name){
         for(Department d : departments){
-            if (d.getDepartmentName() == name){
+            if (d.getDepartmentName().equalsIgnoreCase(name)){
             return false;
             }
         }
